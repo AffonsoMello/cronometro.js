@@ -1,0 +1,50 @@
+// tela central
+document.body.style.backgroundColor="#1e1e2e"
+document.body.style.display="flex";document.body.style.flexDirection="column"
+document.body.style.justifyContent="center";document.body.style.alignItems="center";document.body.style.height="100vh"
+
+let titulo=document.createElement("h2")
+titulo.innerText="⏱ Cronômetro"
+titulo.style.color="white";titulo.style.marginBottom="40px";titulo.style.fontSize="28px"
+document.body.appendChild(titulo)
+
+let tela=document.createElement("div")
+tela.innerText="00:00:00"
+tela.style.color="#00ffcc";tela.style.fontSize="48px"
+tela.style.fontWeight="bold";tela.style.marginBottom="30px";tela.style.fontFamily="monospace"
+document.body.appendChild(tela)
+
+let botoes=document.createElement("div")
+botoes.style.display="flex";botoes.style.gap="15px";document.body.appendChild(botoes)
+
+function criaBotao(txt,cor){
+ let b=document.createElement("button")
+ b.innerText=txt
+ b.style.padding="12px 22px";b.style.borderRadius="8px"
+ b.style.border="none";b.style.backgroundColor=cor
+ b.style.color="white";b.style.fontWeight="bold";b.style.cursor="pointer"
+ b.style.transition="all 0.15s ease"  // transição rápida
+ botoes.appendChild(b)
+
+ // animação de clique
+ b.addEventListener("mousedown",()=>{b.style.transform="scale(0.9)"})
+ b.addEventListener("mouseup",()=>{b.style.transform="scale(1)"})
+ b.addEventListener("mouseleave",()=>{b.style.transform="scale(1)"})
+
+ return b
+}
+
+let btn1=criaBotao("Iniciar","#4caf50")
+let btn2=criaBotao("Pausar","#f39c12")
+let btn3=criaBotao("Zerar","#e74c3c")
+
+let s=0;let inter=null
+function atualizaTela(){
+ let h=("0"+Math.floor(s/3600)).slice(-2)
+ let m=("0"+Math.floor((s%3600)/60)).slice(-2)
+ let ss=("0"+s%60).slice(-2)
+ tela.innerText=`${h}:${m}:${ss}`
+}
+btn1.onclick=()=>{if(!inter){inter=setInterval(()=>{s++;atualizaTela()},1000)}}
+btn2.onclick=()=>{clearInterval(inter);inter=null}
+btn3.onclick=()=>{clearInterval(inter);inter=null;s=0;atualizaTela()}
