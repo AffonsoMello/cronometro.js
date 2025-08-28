@@ -17,6 +17,17 @@ Um cronômetro simples em JavaScript que mostra o tempo em horas, minutos e segu
 - 🚫Não cria múltiplos cronômetros ao clicar várias vezes em Iniciar.
 - 🧮Sempre mostra os números com dois dígitos (ex: 01:05:09).
 
+## 🧠 O que aprendi
+- criação de elementos e estilização via JS..
+- Formatar tempo com zeros à esquerda de forma manual.
+- Prevenir múltiplas execuções duplicadas de setInterval.
+- Aplicar pequenas animações para melhorar a experiência do usuário.
+- Organizar regras de negócio em linguagem simples e direta.
+- Melhorar UX com feedback visual imediato (transform scale).
+- Separar lógica (atualizaTela) da camada de interação (eventos dos botões).
+- Noções básicas de acessibilidade: contraste alto e fonte espaçada para leitura clara.
+- Importância de limpar intervalos para evitar consumo desnecessário.
+
 
 ## Licença
 Uso livre para fins educacionais e pessoais.
